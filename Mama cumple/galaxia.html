@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🌸 Feliz Cumpleaños Mamá 💖</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body,html{
+  height:100%;
+  width:100%;
+  overflow:hidden;
+  font-family:'Poppins',sans-serif;
+  background:#050013;
+  color:#fff;
+}
+
+/* --- GALAXIA --- */
+#galaxia{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  display:block;
+  background:radial-gradient(circle at center,#0a0026 0%,#030014 100%);
+}
+
+/* --- FOTOS ORBITANDO --- */
+.photo{
+  position:absolute;
+  width:100px;
+  height:100px;
+  border-radius:50%;
+  overflow:hidden;
+  cursor:pointer;
+  border:3px solid rgba(255,255,255,0.3);
+  box-shadow:0 0 25px rgba(255,180,255,0.4);
+  transition:transform 0.3s ease, box-shadow 0.3s ease;
+  z-index:3;
+}
+.photo:hover{
+  transform:scale(1.2);
+  box-shadow:0 0 40px rgba(255,200,255,0.6);
+}
+.photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* --- TEXTO CENTRAL --- */
+.center{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  text-align:center;
+  z-index:4;
+}
+.title{
+  font-size:30px;
+  font-weight:700;
+  color:#ffb3ff;
+  text-shadow:0 0 20px rgba(255,200,255,0.8);
+  margin-bottom:10px;
+}
+.subtitle{
+  font-size:16px;
+  color:#fff;
+  opacity:0.9;
+}
+
+/* --- CARTA ELEGANTE --- */
+.letter{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.7);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 0.4s ease;
+  z-index:20;
+}
+.letter.open{opacity:1;pointer-events:auto;}
+
+.card{
+  position:relative;
+  width:320px;
+  height:240px;
+  background:#fff;
+  border-radius:16px;
+  overflow:hidden;
+  cursor:pointer;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  transition:transform 0.3s ease;
+  padding:20px;
+  text-align:center;
+  color:#333;
+}
+.card:hover{transform:scale(1.02);}
+
+.card-text {
+  margin-top:15px;
+  font-size:16px;
+  color:#666;
+  font-style:italic;
+}
+
+/* --- CARTA DESPLEGABLE --- */
+.letter-paper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 320px;
+  height: 400px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+  overflow: hidden;
+  z-index: 25;
+  display: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.letter-paper.open {
+  display: block;
+  opacity: 1;
+  animation: paperAppear 0.8s ease forwards;
+}
+
+@keyframes paperAppear {
+  0% {
+    transform: translate(-50%, -50%) scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+.letter-content {
+  padding: 30px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(to bottom, #fff 0%, #f9f9f9 100%);
+  position: relative;
+  overflow-y: auto;
+}
+
+.letter-content:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: linear-gradient(to bottom, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 100%);
+  z-index: 1;
+}
+
+.letter-content:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: linear-gradient(to top, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 100%);
+  z-index: 1;
+}
+
+.letter-header {
+  font-size: 24px;
+  color: #ff6b6b;
+  margin-bottom: 20px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.letter-message {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #555;
+  text-align: center;
+  margin-bottom: 20px;
+  font-style: italic;
+}
+
+.letter-signature {
+  font-size: 18px;
+  color: #ff6b6b;
+  margin-top: 20px;
+  text-align: right;
+  width: 100%;
+  font-weight: 600;
+}
+
+.close-letter {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: #ff6b6b;
+  border: none;
+  color: white;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  font-weight: bold;
+  z-index: 2;
+}
+
+.close-letter:hover {
+  background: #ff5252;
+}
+
+/* --- MODAL MENSAJE --- */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.8);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 0.4s ease;
+  z-index:30;
+}
+.modal.open{opacity:1;pointer-events:auto;}
+.modal-content{
+  background:rgba(255,255,255,0.12);
+  backdrop-filter:blur(15px);
+  border-radius:20px;
+  padding:25px;
+  text-align:center;
+  color:#fff;
+  width:90%;
+  max-width:400px;
+  box-shadow:0 0 35px rgba(255,60,60,0.5);
+  animation:zoomIn 0.6s ease;
+}
+@keyframes zoomIn{
+  0%{transform:scale(0.7);opacity:0;}
+  100%{transform:scale(1);opacity:1;}
+}
+.modal-content h3{
+  color:#ff8080;
+  font-size:22px;
+  margin-bottom:12px;
+}
+.modal-content p{
+  font-size:17px;
+  line-height:1.5;
+}
+.close-btn{
+  margin-top:18px;
+  background:#ff4d6d;
+  border:none;
+  color:#fff;
+  font-weight:600;
+  padding:10px 22px;
+  border-radius:12px;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.3s;
+}
+.close-btn:hover{background:#fff;color:#ff4d6d;}
+
+/* --- MÓVIL --- */
+@media(max-width:600px){
+  .photo{width:80px;height:80px;}
+  .title{font-size:24px;}
+  .subtitle{font-size:14px;}
+  .card{width:280px;height:200px;}
+  .letter-paper{width:280px;height:380px;}
+}
+</style>
+</head>
+<body>
+<canvas id="galaxia"></canvas>
+
+<!-- FOTOS -->
+<div id="fotosContainer">
+  <div class="photo" data-radius="150" data-speed="1.0"><img src="images/photo1.jpg" data-phrase="Tu amor es el hilo invisible que me une a la vida. Eres mi estrella polar en la oscuridad."></div>
+  <div class="photo" data-radius="200" data-speed="0.9"><img src="images/photo2.jpg" data-phrase="Dicen que los ángeles viven en el cielo, pero yo tengo uno aquí en la Tierra, y la llamo Mamá."></div>
+  <div class="photo" data-radius="250" data-speed="0.8"><img src="images/photo3.jpg" data-phrase="El corazón de una madre es un abismo profundo en cuyo fondo siempre encontrarás perdón."></div>
+  <div class="photo" data-radius="300" data-speed="0.7"><img src="images/photo4.jpg" data-phrase="Mamá, gracias por ser mi ejemplo, mi fuerza y mi lugar seguro. Te amo más de lo que las palabras pueden decir."></div>
+  <div class="photo" data-radius="350" data-speed="0.6"><img src="images/photo5.jpg" data-phrase="En tus abrazos encontré mi primer hogar. Tu amor es el motor que impulsa mi vida."></div>
+  <div class="photo" data-radius="400" data-speed="0.5"><img src="images/photo6.jpg" data-phrase="Todo lo que soy, y espero ser, se lo debo a ti, madre. Eres mi mejor maestra y mi amiga incondicional."></div>
+  <div class="photo" data-radius="450" data-speed="0.45"><img src="images/photo7.jpg" data-phrase="No hay abrazo más cálido, ni voz más dulce que la tuya, mamá. Eres mi persona favorita en el mundo."></div>
+  <div class="photo" data-radius="500" data-speed="0.4"><img src="images/photo8.jpg" data-phrase="Mamá, eres mi todo, mi pilar. Has sido mi padre y mi madre, y quiero darte las gracias con toda mi alma por cada esfuerzo, cada lección y cada gota de amor. Gracias por ser mi universo."></div>
+  <div class="photo" data-radius="550" data-speed="0.35"><img src="images/photo9.jpg" data-phrase="Mamá, tus enseñanzas, tu cariño y tu amor me han hecho la persona que soy hoy. Gracias por guiar mi camino con tanta luz."></div>
+  <div class="photo" data-radius="600" data-speed="0.3"><img src="images/photo10.jpg" data-phrase="Mamá, has sembrado tanto en mi vida. Mi promesa es esta: te devolveré con creces todo lo que me has dado, en cuidados, en alegría y en todo el amor que mereces."></div>
+</div>
+
+<!-- TEXTO CENTRAL -->
+<div class="center">
+  <div class="title">💖 Feliz Cumpleaños Mamá 💖</div>
+  <div class="subtitle">Toca una estrella para abrir tu carta 🌟</div>
+</div>
+
+<!-- CARTA ELEGANTE -->
+<div class="letter" id="letter">
+  <div class="card" id="card">
+    <div class="card-text">Toca para abrir</div>
+  </div>
+</div>
+
+<!-- CARTA DESPLEGABLE -->
+<div class="letter-paper" id="letterPaper">
+  <button class="close-letter" id="closeLetter">×</button>
+  <div class="letter-content">
+    <div class="letter-header">Para mi querida Mamá</div>
+    <div class="letter-message" id="letterMessage"></div>
+    <div class="letter-signature">Con todo mi amor ❤️</div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <h3>💌 Con todo mi amor 💌</h3>
+    <p id="modalText">...</p>
+    <button class="close-btn" id="closeBtn">Cerrar</button>
+  </div>
+</div>
+
+<script>
+/* --- GALAXIA MEJORADA --- */
+const canvas = document.getElementById('galaxia');
+const ctx = canvas.getContext('2d');
+let w,h,stars=[],comets=[],meteors=[];
+
+function resize(){
+  w=canvas.width=innerWidth;
+  h=canvas.height=innerHeight;
+  
+  // Estrellas con diferentes tamaños y colores
+  stars = Array.from({length:400},()=>({
+    x:Math.random()*w,
+    y:Math.random()*h,
+    r:Math.random()*2.5,
+    twinkle:Math.random()*100,
+    color:Math.random() > 0.9 ? 
+      `rgba(255,200,255,${0.3+Math.random()*0.7})` : 
+      `rgba(255,255,255,${0.3+Math.random()*0.7})`
+  }));
+  
+  // Cometas
+  comets = Array.from({length:3},()=>({
+    x:-100,
+    y:Math.random()*h/2,
+    speed:2+Math.random()*3,
+    length:50+Math.random()*100,
+    angle:Math.random()*0.5+0.2,
+    active:false,
+    delay:Math.random()*300
+  }));
+  
+  // Meteoritos
+  meteors = Array.from({length:8},()=>({
+    x:Math.random()*w,
+    y:Math.random()*h,
+    speed:0.2+Math.random()*0.5,
+    size:1+Math.random()*3,
+    angle:Math.random()*Math.PI*2
+  }));
+}
+resize();
+window.addEventListener('resize',resize);
+
+function drawNebula() {
+  // Nebulosa central
+  const gradient = ctx.createRadialGradient(w/2, h/2, 0, w/2, h/2, w/2);
+  gradient.addColorStop(0, 'rgba(80, 20, 120, 0.1)');
+  gradient.addColorStop(0.5, 'rgba(40, 10, 80, 0.05)');
+  gradient.addColorStop(1, 'rgba(10, 5, 30, 0)');
+  
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, w, h);
+  
+  // Nebulosas pequeñas
+  for(let i = 0; i < 5; i++) {
+    const x = Math.random() * w;
+    const y = Math.random() * h;
+    const radius = 50 + Math.random() * 150;
+    
+    const nebulaGradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
+    nebulaGradient.addColorStop(0, `rgba(${100+Math.random()*50}, ${20+Math.random()*30}, ${100+Math.random()*100}, 0.1)`);
+    nebulaGradient.addColorStop(1, 'rgba(10, 5, 30, 0)');
+    
+    ctx.fillStyle = nebulaGradient;
+    ctx.fillRect(x-radius, y-radius, radius*2, radius*2);
+  }
+}
+
+function animate(t){
+  ctx.fillStyle='rgba(5,0,20,0.2)';
+  ctx.fillRect(0,0,w,h);
+  
+  // Dibujar nebulosas
+  drawNebula();
+  
+  // Dibujar estrellas
+  for(let s of stars){
+    s.twinkle += 0.05;
+    let alpha = 0.5 + Math.sin(s.twinkle)*0.5;
+    ctx.beginPath();
+    ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    
+    // Aplicar color con parpadeo
+    if(s.color.includes('255,200,255')) {
+      ctx.fillStyle = s.color.replace(/[\d.]+\)$/, `${alpha})`);
+    } else {
+      ctx.fillStyle = `rgba(255,255,255,${alpha})`;
+    }
+    
+    ctx.fill();
+  }
+  
+  // Dibujar y actualizar cometas
+  for(let comet of comets){
+    if(!comet.active) {
+      comet.delay--;
+      if(comet.delay <= 0) comet.active = true;
+      continue;
+    }
+    
+    comet.x += comet.speed * Math.cos(comet.angle);
+    comet.y += comet.speed * Math.sin(comet.angle);
+    
+    // Dibujar cola del cometa
+    const gradient = ctx.createLinearGradient(
+      comet.x, comet.y, 
+      comet.x - comet.length * Math.cos(comet.angle), 
+      comet.y - comet.length * Math.sin(comet.angle)
+    );
+    gradient.addColorStop(0, 'rgba(255,255,255,0.8)');
+    gradient.addColorStop(1, 'rgba(100,150,255,0)');
+    
+    ctx.beginPath();
+    ctx.moveTo(comet.x, comet.y);
+    ctx.lineTo(
+      comet.x - comet.length * Math.cos(comet.angle), 
+      comet.y - comet.length * Math.sin(comet.angle)
+    );
+    ctx.strokeStyle = gradient;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    
+    // Dibujar cabeza del cometa
+    ctx.beginPath();
+    ctx.arc(comet.x, comet.y, 3, 0, Math.PI*2);
+    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+    ctx.fill();
+    
+    // Reiniciar cometa si sale de la pantalla
+    if(comet.x > w + 100 || comet.y > h + 100) {
+      comet.x = -100;
+      comet.y = Math.random() * h/2;
+      comet.delay = Math.random() * 300;
+      comet.active = false;
+    }
+  }
+  
+  // Dibujar y actualizar meteoritos
+  for(let meteor of meteors){
+    meteor.x += Math.cos(meteor.angle) * meteor.speed;
+    meteor.y += Math.sin(meteor.angle) * meteor.speed;
+    
+    // Rebote en los bordes
+    if(meteor.x < 0 || meteor.x > w) meteor.angle = Math.PI - meteor.angle;
+    if(meteor.y < 0 || meteor.y > h) meteor.angle = -meteor.angle;
+    
+    // Dibujar meteorito
+    ctx.beginPath();
+    ctx.arc(meteor.x, meteor.y, meteor.size, 0, Math.PI*2);
+    ctx.fillStyle = `rgba(200,200,255,${0.5+Math.random()*0.5})`;
+    ctx.fill();
+  }
+  
+  requestAnimationFrame(animate);
+}
+requestAnimationFrame(animate);
+
+/* --- FOTOS ORBITANDO --- */
+const photos=document.querySelectorAll('.photo');
+let start=performance.now();
+function orbit(t){
+  const time=(t-start)/1000;
+  const cx=innerWidth/2, cy=innerHeight/2;
+  photos.forEach((p,i)=>{
+    const r=parseFloat(p.dataset.radius);
+    const s=parseFloat(p.dataset.speed);
+    const x=cx+Math.cos(time*s+i)*r;
+    const y=cy+Math.sin(time*s+i)*r*0.6;
+    p.style.left=`${x}px`;
+    p.style.top=`${y}px`;
+  });
+  requestAnimationFrame(orbit);
+}
+requestAnimationFrame(orbit);
+
+/* --- CARTA Y MENSAJE --- */
+const letter=document.getElementById('letter');
+const card=document.getElementById('card');
+const letterPaper=document.getElementById('letterPaper');
+const letterMessage=document.getElementById('letterMessage');
+const closeLetter=document.getElementById('closeLetter');
+const modal=document.getElementById('modal');
+const modalText=document.getElementById('modalText');
+const closeBtn=document.getElementById('closeBtn');
+
+let currentPhrase="";
+photos.forEach(p=>{
+  p.addEventListener('click',()=>{
+    currentPhrase=p.querySelector('img').dataset.phrase;
+    letter.classList.add('open');
+  });
+});
+
+card.addEventListener('click',()=>{
+  letterMessage.textContent = currentPhrase;
+  letterPaper.classList.add('open');
+});
+
+closeLetter.addEventListener('click',()=>{
+  letterPaper.classList.remove('open');
+  letter.classList.remove('open');
+});
+
+closeBtn.addEventListener('click',()=>modal.classList.remove('open'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+</script>
+</body>
+</html>
